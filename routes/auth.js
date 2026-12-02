@@ -64,6 +64,10 @@ router.get("/sesion", verificarToken, async (req, res) => {
   res.json({ id, email, rol, nombre: cuenta.nombre });
 });
 
+router.get("/prueba", async (req, res) =>{
+  res.status(200).json("prueba exitosa");
+})
+
 router.patch("/sesion", verificarToken, soloAdmin, async (req, res) => {
   const nombre = limpiarNombre(req.body.nombre);
   if (!textoValido(nombre, 100)) return responderCampos(res, { nombre: "Ingresa un nombre de hasta 100 caracteres." });
@@ -78,5 +82,6 @@ router.get("/usuarios", verificarToken, soloAdmin, async (_req, res) => {
   const [filas] = await db.execute("SELECT id, nombre, email, rol FROM usuarios ORDER BY id");
   res.json(filas);
 });
+
 
 export default router;
