@@ -13,10 +13,19 @@ cd Proyecto-de-aula---Backend
 
 1. Importa **schema.sql** en MySQL (por ejemplo, con HeidiSQL). El script crea la base `proyecto_aula` y las cuatro tablas.
 2. Copia `.env.example` como `.env` (`Copy-Item .env.example .env` en PowerShell o `cp .env.example .env` en macOS/Linux). Configura la conexión de MySQL y un `JWT_SECRET` propio.
-3. Ejecuta `npm ci` y `npm start`. La API escucha en `http://127.0.0.1:3001` por defecto.
-4. Sigue el [README del frontend](https://github.com/JuanJose505/Proyectos-web-#readme) en una segunda terminal para iniciar el servidor del frontend en `http://127.0.0.1:5500`. Si cambia el origen, actualiza `FRONTEND_ORIGINS` y la URL de la API en el frontend.
+3. En el archivo `.env`, configura los orígenes permitidos. Usa solo el dominio de GitHub Pages, sin la ruta del proyecto:
+
+   ```dotenv
+   FRONTEND_ORIGINS=https://juanjose505.github.io,http://127.0.0.1:5500,http://localhost:5500
+   ```
+
+4. Ejecuta `npm ci` para instalar las dependencias. Luego ejecuta `npm start`. La API escucha en `http://127.0.0.1:3001` por defecto. Si editas el archivo `.env`, reinicia la API.
 
 Puedes generar el secreto desde una terminal con `node -e "console.log(require('node:crypto').randomBytes(32).toString('hex'))"`.
+
+## Usar TecnoMovil después de la instalación
+
+Enciende MySQL, ejecuta `npm start` desde la carpeta del backend y deja abierta esa terminal. Abre la web en el mismo equipo, ya que `127.0.0.1` apunta al computador donde se ejecuta el navegador. GitHub Pages se encarga de servir el frontend. [Abrir TecnoMovil en GitHub Pages](https://juanjose505.github.io/Proyectos-web-/Proyecto%20de%20aula/).
 
 ## Cuentas de demo
 
